@@ -1,0 +1,31 @@
+API Endpoints Summary:
+
+/api/auth/* - Admin login/logout
+
+/api/tournaments/* - Tournament CRUD
+
+/api/teams/* - Team management
+
+/api/players/* - Player management
+
+/api/matches/* - Match scheduling/details
+
+/api/scoring/* - Live scoring with undo/redo/penalties
+
+/api/points/:tournamentId - Points table with NRR
+
+/api/leaderboard/:tournamentId/batsmen - Top batsmen
+
+/api/leaderboard/:tournamentId/bowlers - Top bowlers
+
+
+
+Match-Specific Exports:
+GET /api/export/match/:matchId/scorecard - Complete ball-by-ball scorecard (CSV)
+
+GET /api/export/match/:matchId/summary - Match statistics summary with player stats (CSV)
+
+GET /api/export/match/:matchId/json - Complete match data in JSON format
+
+Tournament-Level Exports:
+GET /api/export/tournament/:tournamentId/matches - All matches in tournament (CSV)

@@ -1,0 +1,2 @@
+{"timestamp":"2025-08-11T08:42:23.488Z","level":"database","message":"Mongoose connected","process":{"pid":27412,"memory":{"rss":79945728,"heapTotal":35729408,"heapUsed":24633936,"external":20667354,"arrayBuffers":18264989},"uptime":2.2044983}}
+{"timestamp":"2025-08-11T08:42:23.534Z","level":"database","message":"Database: cricketdb","process":{"pid":27412,"memory":{"rss":79990784,"heapTotal":35729408,"heapUsed":24706936,"external":20667354,"arrayBuffers":18264989},"uptime":2.2500252}}

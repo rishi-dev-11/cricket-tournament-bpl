@@ -1,0 +1,1 @@
+{"timestamp":"2025-08-11T11:59:37.387Z","level":"error","message":"Promise: [object Promise]","process":{"pid":27412,"memory":{"rss":62607360,"heapTotal":27865088,"heapUsed":23743984,"external":20777161,"arrayBuffers":18376061},"uptime":11836.1043197}}

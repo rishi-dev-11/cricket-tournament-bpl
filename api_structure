@@ -1,0 +1,187 @@
+APIs and Endpoints Overview
+1. Authentication APIs
+Endpoints:
+POST /auth/login
+
+POST /auth/logout
+
+Functionality:
+Login: Authenticates admin users, returns a session token.
+
+Logout: Invalidates the session token.
+
+Usage:
+Frontend File: src/pages/LoginPage.js
+
+How It Works: On login form submission, the mobile and password are sent via POST /auth/login. If successful, session token is stored and user is redirected to dashboard. Logout is triggered from src/pages/Dashboard.js and clears session.
+
+2. Tournament APIs
+Endpoints:
+GET /tournaments
+
+GET /tournaments/:tournamentId
+
+POST /tournaments
+
+PUT /tournaments/:tournamentId
+
+DELETE /tournaments/:tournamentId
+
+Functionality:
+Fetch list of tournaments, tournament details.
+
+Create, update, delete tournaments.
+
+Usage:
+Frontend Files:
+
+src/components/TournamentManagement.js (Manage CRUD of tournaments)
+
+src/pages/TournamentDetails.js (Public view of a single tournament)
+
+src/pages/Dashboard.js (dashboard stats and management)
+
+src/pages/LiveMatches.js (to get tournaments on live matches)
+
+Others like src/components/TeamManagement.js and src/components/MatchManagement.js fetch tournaments as selector options.
+
+How It Works: Used to retrieve tournaments for display/filtering, and to administer tournaments in the admin panel.
+
+3. Team APIs
+Endpoints:
+GET /teams/tournament/:tournamentId
+
+POST /teams
+
+PUT /teams/:teamId
+
+DELETE /teams/:teamId
+
+Functionality:
+Get teams associated with a tournament.
+
+Create, update, delete teams.
+
+Usage:
+Frontend Files:
+
+src/components/TeamManagement.js (CRUD of teams and team list filtered by tournament)
+
+src/pages/TournamentDetails.js (displays team counts)
+
+src/pages/Dashboard.js (used to fetch teams count in dashboard statistics)
+
+How It Works: Enables management of teams under tournaments and displays teams in public views.
+
+4. Player APIs
+Endpoints:
+GET /players/team/:teamId
+
+POST /players
+
+PUT /players/:playerId
+
+DELETE /players/:playerId
+
+Functionality:
+Fetch players for a team.
+
+Manage player creation, updating, deletion.
+
+Usage:
+Frontend File: src/components/TeamManagement.js (player CRUD)
+
+How It Works: Managing roster of players per team, showing players in team page and admin panel.
+
+5. Match APIs
+Endpoints:
+GET /matches/tournament/:tournamentId
+
+GET /matches/live/all
+
+GET /matches/:matchId
+
+POST /matches
+
+PUT /matches/:matchId
+
+DELETE /matches/:matchId
+
+POST /matches/:matchId/start
+
+Functionality:
+Fetch matches by tournament, live matches, and match details.
+
+Create, update, delete matches.
+
+Start a match (setting toss winner and decision).
+
+Usage:
+Frontend Files:
+
+src/components/MatchManagement.js (CRUD matches)
+
+src/pages/MatchDetails.js (public detailed match view)
+
+src/pages/LiveMatches.js (list live matches for public)
+
+src/components/LiveScoring.js (live scoring and match start)
+
+src/pages/Dashboard.js (match stats in admin dashboard)
+
+How It Works: Scheduling matches, viewing live and details, starting match for live scoring.
+
+6. Scoring APIs
+Endpoints:
+POST /scoring/:matchId/ball (send ball-by-ball scoring updates)
+
+POST /scoring/:matchId/undo (undo last ball)
+
+POST /scoring/:matchId/redo (redo undone ball)
+
+POST /scoring/:matchId/penalty (add penalty runs)
+
+POST /scoring/:matchId/commentary (add match commentary)
+
+Functionality:
+Manage live scoring logistics with ball events, commentary, and penalties.
+
+Usage:
+Frontend File: src/components/LiveScoring.js
+
+How It Works: Admin live scoring interface; records scoring data live and refreshes match state accordingly.
+
+7. Points and Statistics APIs
+Endpoints:
+GET /points/:tournamentId
+
+GET /export/match/:matchId/:type
+
+GET /export/tournament/:tournamentId/:type
+
+GET /export/players/:playerId/:type
+
+GET /export/points/:tournamentId
+
+Functionality:
+Get points table for a tournament.
+
+Export data in CSV, Excel, or PDF formats (scorecards, fixtures, statistics, etc.)
+
+Usage:
+Frontend Files:
+
+src/pages/TournamentDetails.js (shows points table)
+
+src/components/ExportIntegration.js (handles export functionality)
+
+src/pages/MatchDetails.js (scorecard export)
+
+src/components/Statistics.js (fetches points and stats)
+
+How It Works: Provides statistics views, point tables, and export data for stakeholders.
+
+8. General Utilities
+Session and Token: Stored in localStorage and sent as auth token in API calls.
+
+API Module: src/api/axiosConfig.js manages Axios instance with base URL and interceptors (used throughout frontend).

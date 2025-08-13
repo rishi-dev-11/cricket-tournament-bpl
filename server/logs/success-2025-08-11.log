@@ -1,0 +1,3 @@
+{"timestamp":"2025-08-11T08:42:23.392Z","level":"success","message":"All API routes mounted","process":{"pid":27412,"memory":{"rss":79056896,"heapTotal":34942976,"heapUsed":23860360,"external":20550608,"arrayBuffers":18264621},"uptime":2.1079104}}
+{"timestamp":"2025-08-11T08:42:23.420Z","level":"success","message":"🚀 Cricket Tournament Manager Backend Started","process":{"pid":27412,"memory":{"rss":79261696,"heapTotal":34942976,"heapUsed":24236664,"external":20666986,"arrayBuffers":18264621},"uptime":2.1358074}}
+{"timestamp":"2025-08-11T08:42:23.503Z","level":"success","message":"Connected to MongoDB","process":{"pid":27412,"memory":{"rss":79990784,"heapTotal":35729408,"heapUsed":24702792,"external":20667354,"arrayBuffers":18264989},"uptime":2.2193286}}
